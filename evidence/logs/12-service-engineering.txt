@@ -1,0 +1,200 @@
+LAB 06 - SERVICE ENGINEERING
+2026-12-02T21:53:13+00:00
+===== SERVICE HEALTH =====
+● lab06-app.service - Lab06 Enterprise Application
+     Loaded: loaded (/etc/systemd/system/lab06-app.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-02 21:50:05 UTC; 3min 8s ago
+ Invocation: <machine-or-boot-id>
+   Main PID: 3018 (python3)
+      Tasks: 1 (limit: 1439)
+     Memory: 9.1M (max: 128M, available: 118.8M, peak: 9.6M)
+        CPU: 139ms
+     CGroup: /system.slice/lab06-app.service
+             └─3018 /usr/bin/python3 -u /opt/lab06-app/app.py
+
+Dec 02 21:50:05 secops systemd[1]: Starting lab06-app.service - Lab06 Enterprise Application...
+Dec 02 21:50:05 secops systemd[1]: Started lab06-app.service - Lab06 Enterprise Application.
+Dec 02 21:50:06 secops python3[3018]: Enterprise application starting
+Dec 02 21:50:42 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:50:42] "GET /health HTTP/1.1" 200 -
+Dec 02 21:51:30 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:51:30] "GET /health HTTP/1.1" 200 -
+Dec 02 21:51:37 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:51:37] "GET /health HTTP/1.1" 200 -
+Dec 02 21:52:07 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:52:07] "GET /health HTTP/1.1" 200 -
+Dec 02 21:52:18 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:52:18] "GET /health HTTP/1.1" 200 -
+Dec 02 21:52:49 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:52:49] "GET /health HTTP/1.1" 200 -
+===== PROCESS AND RECOVERY =====
+MainPID=3018
+NRestarts=0
+Dec 02 21:46:40 secops systemd[1]: Starting lab06-app.service - Lab06 Enterprise Application...
+Dec 02 21:46:40 secops systemd[1]: Started lab06-app.service - Lab06 Enterprise Application.
+Dec 02 21:46:40 secops python3[2874]: Enterprise application starting
+Dec 02 21:46:58 secops python3[2874]: 127.0.0.1 - - [02/Dec/2026 21:46:58] "GET /health HTTP/1.1" 200 -
+Dec 02 21:48:21 secops systemd[1]: lab06-app.service: Sent signal SIGKILL to main process 2874 (python3) on client request.
+Dec 02 21:48:21 secops systemd[1]: lab06-app.service: Killed unit cgroup '/system.slice/lab06-app.service' with SIGKILL on client request.
+Dec 02 21:48:21 secops systemd[1]: lab06-app.service: Main process exited, code=killed, status=9/KILL
+Dec 02 21:48:21 secops systemd[1]: lab06-app.service: Failed with result 'signal'.
+Dec 02 21:48:24 secops systemd[1]: lab06-app.service: Scheduled restart job, restart counter is at 1.
+Dec 02 21:48:24 secops systemd[1]: Starting lab06-app.service - Lab06 Enterprise Application...
+Dec 02 21:48:24 secops systemd[1]: Started lab06-app.service - Lab06 Enterprise Application.
+Dec 02 21:48:25 secops python3[2947]: Enterprise application starting
+Dec 02 21:49:19 secops python3[2947]: 127.0.0.1 - - [02/Dec/2026 21:49:19] "GET /health HTTP/1.1" 200 -
+Dec 02 21:50:05 secops systemd[1]: Stopping lab06-app.service - Lab06 Enterprise Application...
+Dec 02 21:50:05 secops systemd[1]: lab06-app.service: Deactivated successfully.
+Dec 02 21:50:05 secops systemd[1]: Stopped lab06-app.service - Lab06 Enterprise Application.
+Dec 02 21:50:05 secops systemd[1]: Starting lab06-app.service - Lab06 Enterprise Application...
+Dec 02 21:50:05 secops systemd[1]: Started lab06-app.service - Lab06 Enterprise Application.
+Dec 02 21:50:06 secops python3[3018]: Enterprise application starting
+Dec 02 21:50:42 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:50:42] "GET /health HTTP/1.1" 200 -
+Dec 02 21:51:30 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:51:30] "GET /health HTTP/1.1" 200 -
+Dec 02 21:51:37 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:51:37] "GET /health HTTP/1.1" 200 -
+Dec 02 21:52:07 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:52:07] "GET /health HTTP/1.1" 200 -
+Dec 02 21:52:18 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:52:18] "GET /health HTTP/1.1" 200 -
+Dec 02 21:52:49 secops python3[3018]: 127.0.0.1 - - [02/Dec/2026 21:52:49] "GET /health HTTP/1.1" 200 -
+===== APPLICATION HEALTH =====
+{"status": "healthy", "service": "enterprise-app", "hostname": "secops"}
+===== SERVICE SECURITY =====
+  NAME                                                        DESCRIPTION                                                        EXPOSURE
+✓ RemoveIPC=                                                  Service user cannot leave SysV IPC objects around                  
+✗ RootDirectory=/RootImage=                                   Service runs within the host's root directory                           0.1
+✓ User=/DynamicUser=                                          Service runs under a transient non-root user identity              
+✓ CapabilityBoundingSet=~CAP_SYS_TIME                         Service processes cannot change the system clock                   
+✓ NoNewPrivileges=                                            Service processes cannot acquire new privileges                    
+✓ AmbientCapabilities=                                        Service process does not receive ambient capabilities              
+✗ PrivateDevices=                                             Service potentially has access to hardware devices                      0.2
+✗ ProtectClock=                                               Service may write to the hardware clock or system clock                 0.2
+✗ ProtectKernelLogs=                                          Service may read from or write to the kernel log ring buffer            0.2
+✓ CapabilityBoundingSet=~CAP_BPF                              Service may not load BPF programs                                  
+✗ ProtectControlGroups=                                       Service may modify the control group file system                        0.2
+✗ ProtectKernelModules=                                       Service may load or read kernel modules                                 0.2
+✗ SystemCallArchitectures=                                    Service may execute system calls with all ABIs                          0.2
+✗ MemoryDenyWriteExecute=                                     Service may create writable executable memory mappings                  0.1
+✗ RestrictNamespaces=~user                                    Service may create user namespaces                                      0.3
+✗ RestrictNamespaces=~pid                                     Service may create process namespaces                                   0.1
+✗ RestrictNamespaces=~net                                     Service may create network namespaces                                   0.1
+✗ RestrictNamespaces=~uts                                     Service may create hostname namespaces                                  0.1
+✗ RestrictNamespaces=~mnt                                     Service may create file system namespaces                               0.1
+✗ RestrictNamespaces=~cgroup                                  Service may create cgroup namespaces                                    0.1
+✗ RestrictNamespaces=~ipc                                     Service may create IPC namespaces                                       0.1
+✗ ProtectHostname=                                            Service may change system host/domainname                               0.1
+✗ LockPersonality=                                            Service may change ABI personality                                      0.1
+✗ ProtectKernelTunables=                                      Service may alter kernel tunables                                       0.2
+✗ RestrictAddressFamilies=~AF_PACKET                          Service may allocate packet sockets                                     0.2
+✗ RestrictAddressFamilies=~AF_NETLINK                         Service may allocate netlink sockets                                    0.1
+✗ RestrictAddressFamilies=~AF_UNIX                            Service may allocate local sockets                                      0.1
+✗ RestrictAddressFamilies=~…                                  Service may allocate exotic sockets                                     0.3
+✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                   0.3
+✗ RestrictRealtime=                                           Service may acquire realtime scheduling                                 0.1
+✓ ProtectSystem=                                              Service has strict read-only access to the OS file hierarchy       
+✓ SupplementaryGroups=                                        Service has no supplementary groups                                
+✓ CapabilityBoundingSet=~CAP_SYS_RAWIO                        Service has no raw I/O access                                      
+✓ CapabilityBoundingSet=~CAP_SYS_PTRACE                       Service has no ptrace() debugging abilities                        
+✓ CapabilityBoundingSet=~CAP_SYS_(NICE|RESOURCE)              Service has no privileges to change resource use parameters        
+✓ CapabilityBoundingSet=~CAP_NET_ADMIN                        Service has no network configuration privileges                    
+✓ CapabilityBoundingSet=~CAP_NET_(BIND_SERVICE|BROADCAST|RAW) Service has no elevated networking privileges                      
+✗ DeviceAllow=                                                Service has no device ACL                                               0.2
+✓ CapabilityBoundingSet=~CAP_AUDIT_*                          Service has no audit subsystem access                              
+✓ CapabilityBoundingSet=~CAP_SYS_ADMIN                        Service has no administrator privileges                            
+✓ PrivateTmp=                                                 Service has no access to other software's temporary files          
+✓ CapabilityBoundingSet=~CAP_SYSLOG                           Service has no access to kernel logging                            
+✓ ProtectHome=                                                Service has no access to home directories                          
+✗ ProtectProc=                                                Service has full access to process tree (/proc hidepid=)                0.2
+✗ ProcSubset=                                                 Service has full access to non-process /proc files (/proc subset=)      0.1
+✗ PrivateNetwork=                                             Service has access to the host's network                                0.5
+✗ PrivateUsers=                                               Service has access to other users                                       0.2
+✓ KeyringMode=                                                Service doesn't share key material with other services             
+✓ Delegate=                                                   Service does not maintain its own delegated control group subtree  
+✗ SystemCallFilter=~@clock                                    Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@cpu-emulation                            Service does not filter system calls                                    0.1
+✗ SystemCallFilter=~@debug                                    Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@module                                   Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@mount                                    Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@obsolete                                 Service does not filter system calls                                    0.1
+✗ SystemCallFilter=~@privileged                               Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@raw-io                                   Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@reboot                                   Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@resources                                Service does not filter system calls                                    0.2
+✗ SystemCallFilter=~@swap                                     Service does not filter system calls                                    0.2
+✗ IPAddressDeny=                                              Service does not define an IP address allow list                        0.2
+✓ NotifyAccess=                                               Service child processes cannot alter service state                 
+✓ CapabilityBoundingSet=~CAP_SYS_PACCT                        Service cannot use acct()                                          
+✓ CapabilityBoundingSet=~CAP_KILL                             Service cannot send UNIX signals to arbitrary processes            
+✓ CapabilityBoundingSet=~CAP_WAKE_ALARM                       Service cannot program timers that wake up the system              
+✓ CapabilityBoundingSet=~CAP_(DAC_*|FOWNER|IPC_OWNER)         Service cannot override UNIX file/IPC permission checks            
+✓ CapabilityBoundingSet=~CAP_LINUX_IMMUTABLE                  Service cannot mark files immutable                                
+✓ CapabilityBoundingSet=~CAP_IPC_LOCK                         Service cannot lock memory into RAM                                
+✓ CapabilityBoundingSet=~CAP_SYS_MODULE                       Service cannot load kernel modules                                 
+✓ CapabilityBoundingSet=~CAP_SYS_TTY_CONFIG                   Service cannot issue vhangup()                                     
+✓ CapabilityBoundingSet=~CAP_SYS_BOOT                         Service cannot issue reboot()                                      
+✓ CapabilityBoundingSet=~CAP_SYS_CHROOT                       Service cannot issue chroot()                                      
+✓ PrivateMounts=                                              Service cannot install system mounts                               
+✓ CapabilityBoundingSet=~CAP_BLOCK_SUSPEND                    Service cannot establish wake locks                                
+✓ CapabilityBoundingSet=~CAP_LEASE                            Service cannot create file leases                                  
+✓ CapabilityBoundingSet=~CAP_MKNOD                            Service cannot create device nodes                                 
+✓ CapabilityBoundingSet=~CAP_(CHOWN|FSETID|SETFCAP)           Service cannot change file ownership/access mode/capabilities      
+✓ CapabilityBoundingSet=~CAP_SET(UID|GID|PCAP)                Service cannot change UID/GID identities/capabilities              
+✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                    
+✓ RestrictSUIDSGID=                                           SUID/SGID file creation by service is restricted                   
+✗ UMask=                                                      Files created by service are world-readable by default                  0.1
+
+→ Overall exposure level for lab06-app.service: 5.6 MEDIUM 😐
+===== DELEGATED PRIVILEGES =====
+User ops01 may run the following commands on secops:
+    (root) NOPASSWD: /usr/bin/systemctl restart lab06-app.service
+===== AUTOMATED HEALTH CHECKS =====
+NEXT                            LEFT LAST                             PASSED UNIT                           ACTIVATES
+Wed 2026-12-02 21:53:19 UTC       5s Wed 2026-12-02 21:52:49 UTC     24s ago lab06-healthcheck.timer        lab06-healthcheck.service
+Wed 2026-12-02 22:00:00 UTC     6min Wed 2026-12-02 21:50:05 UTC 3min 8s ago sysstat-collect.timer          sysstat-collect.service
+Wed 2026-12-02 22:37:52 UTC    44min Wed 2026-12-02 21:46:39 UTC    6min ago fwupd-refresh.timer            fwupd-refresh.service
+Thu 2026-12-03 00:00:00 UTC  2h 6min Wed 2026-12-02 07:42:07 UTC           - dpkg-db-backup.timer           dpkg-db-backup.service
+Thu 2026-12-03 00:00:00 UTC  2h 6min -                                     - sysstat-rotate.timer           sysstat-rotate.service
+Thu 2026-12-03 00:07:00 UTC 2h 13min -                                     - sysstat-summary.timer          sysstat-summary.service
+Thu 2026-12-03 00:19:25 UTC 2h 26min Wed 2026-12-02 08:41:25 UTC           - logrotate.timer                logrotate.service
+Thu 2026-12-03 00:20:11 UTC 2h 26min Wed 2026-12-02 10:02:32 UTC           - man-db.timer                   man-db.service
+Thu 2026-12-03 06:56:36 UTC       9h Wed 2026-12-02 07:58:44 UTC           - apt-daily-upgrade.timer        apt-daily-upgrade.service
+Thu 2026-12-03 07:19:08 UTC       9h Wed 2026-12-02 15:53:39 UTC           - motd-news.timer                motd-news.service
+Thu 2026-12-03 11:49:07 UTC      13h Wed 2026-12-02 19:38:39 UTC           - apt-daily.timer                apt-daily.service
+Thu 2026-12-03 20:53:42 UTC      23h Wed 2026-12-02 20:53:42 UTC   59min ago update-notifier-download.timer update-notifier-download.service
+Thu 2026-12-03 21:03:42 UTC      23h Wed 2026-12-02 21:03:42 UTC   49min ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Sun 2026-12-06 03:10:23 UTC   3 days Wed 2026-12-02 07:42:14 UTC           - e2scrub_all.timer              e2scrub_all.service
+Sun 2026-12-06 03:10:41 UTC   3 days Wed 2026-12-02 07:42:14 UTC           - xfs_scrub_all.timer            xfs_scrub_all.service
+Mon 2026-12-07 00:09:17 UTC   4 days Wed 2026-12-02 08:34:25 UTC           - fstrim.timer                   fstrim.service
+Tue 2026-12-08 06:13:41 UTC   5 days Sat 2026-11-07 13:01:37 UTC           - update-notifier-motd.timer     update-notifier-motd.service
+-                                  - -                                     - apport-autoreport.timer        apport-autoreport.service
+-                                  - -                                     - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                  - -                                     - ua-timer.timer                 ua-timer.service
+
+20 timers listed.
+Dec 02 21:51:30 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:51:30 secops healthcheck.sh[3234]: HEALTHCHECK: PASS
+Dec 02 21:51:30 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:51:30 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+Dec 02 21:51:37 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:51:37 secops healthcheck.sh[3240]: HEALTHCHECK: PASS
+Dec 02 21:51:37 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:51:37 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+Dec 02 21:52:07 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:52:07 secops healthcheck.sh[3459]: HEALTHCHECK: PASS
+Dec 02 21:52:07 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:52:07 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+Dec 02 21:52:18 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:52:18 secops healthcheck.sh[3504]: HEALTHCHECK: PASS
+Dec 02 21:52:18 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:52:18 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+Dec 02 21:52:49 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:52:49 secops healthcheck.sh[3549]: HEALTHCHECK: PASS
+Dec 02 21:52:49 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:52:49 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+===== AUDIT RULES =====
+-w /srv/enterprise/operations/config.txt -p wa -k lab06_access
+-w /etc/sudoers.d -p wa -k lab06_privileges
+-w /etc/ssh/sshd_config.d -p wa -k lab06_ssh
+-w /etc/systemd/system/lab06-app.service -p wa -k lab06_service
+===== AUDIT EVENTS =====
+----
+type=PROCTITLE msg=audit(12/02/2026 21:52:22.130:1105) : proctitle=/sbin/auditctl -R /etc/audit/audit.rules 
+type=SYSCALL msg=audit(12/02/2026 21:52:22.130:1105) : arch=x86_64 syscall=sendto success=yes exit=1108 a0=0x3 a1=0x7ffd2801bac0 a2=0x454 a3=0x0 items=0 ppid=3514 pid=3533 auid=secadmin uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts1 ses=1 comm=auditctl exe=/usr/sbin/auditctl subj=unconfined key=(null) 
+type=CONFIG_CHANGE msg=audit(12/02/2026 21:52:22.130:1105) : auid=secadmin ses=1 subj=unconfined op=add_rule key=lab06_access list=exit res=yes 
+----
+type=PROCTITLE msg=audit(12/02/2026 21:52:54.243:1120) : proctitle=sh -c echo "Approved audited maintenance change" >> /srv/enterprise/operations/config.txt 
+type=PATH msg=audit(12/02/2026 21:52:54.243:1120) : item=0 name=/srv/enterprise/operations/config.txt inode=658568 dev=fc:00 mode=file,660 ouid=root ogid=operations rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(12/02/2026 21:52:54.243:1120) : cwd=/home/secadmin/linux-labs/lab06-fleet-management 
+type=SYSCALL msg=audit(12/02/2026 21:52:54.243:1120) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x55e6b5434690 a2=O_WRONLY|O_CREAT|O_APPEND a3=0x1b6 items=1 ppid=3558 pid=3559 auid=secadmin uid=ops01 gid=ops01 euid=ops01 suid=ops01 fsuid=ops01 egid=ops01 sgid=ops01 fsgid=ops01 tty=pts1 ses=1 comm=sh exe=/usr/bin/dash subj=unconfined key=lab06_access 

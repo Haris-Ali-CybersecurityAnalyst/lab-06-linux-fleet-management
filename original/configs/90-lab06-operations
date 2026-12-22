@@ -1,0 +1,2 @@
+# LAB06 - Restricted application administration
+%operations ALL=(root) NOPASSWD: /usr/bin/systemctl restart lab06-app.service

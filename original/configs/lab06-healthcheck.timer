@@ -1,0 +1,11 @@
+[Unit]
+Description=Scheduled Enterprise Application Health Check
+
+[Timer]
+OnActiveSec=10s
+OnUnitActiveSec=30s
+AccuracySec=1s
+Unit=lab06-healthcheck.service
+
+[Install]
+WantedBy=timers.target

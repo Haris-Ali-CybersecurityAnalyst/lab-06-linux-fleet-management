@@ -1,0 +1,20 @@
+
+PLAY [Enterprise application server baseline] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [app-01]
+
+TASK [Install administration packages] *****************************************
+changed: [app-01]
+
+TASK [Create managed configuration directory] **********************************
+changed: [app-01]
+
+TASK [Deploy approved server configuration] ************************************
+changed: [app-01]
+
+TASK [Create application directory] ********************************************
+changed: [app-01]
+
+PLAY RECAP *********************************************************************
+app-01                     : ok=5    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

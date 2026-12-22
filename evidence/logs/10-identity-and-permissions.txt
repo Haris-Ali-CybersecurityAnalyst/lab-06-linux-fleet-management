@@ -1,0 +1,91 @@
+LAB 06 - ENTERPRISE IDENTITY MANAGEMENT
+2026-12-02T21:37:29+00:00
+===== USERS =====
+ops01:x:1001:1005::/home/ops01:/bin/bash
+dev01:x:1002:1006::/home/dev01:/bin/bash
+auditor01:x:1003:1007::/home/auditor01:/bin/bash
+contractor01:x:1004:1008::/home/contractor01:/bin/bash
+===== GROUPS =====
+operations:x:1001:ops01
+developers:x:1002:dev01
+securityauditors:x:1003:auditor01
+contractors:x:1004:contractor01
+===== DIRECTORY PERMISSIONS =====
+drwxrws---  2 root developers       4096 Dec  2 21:32 /srv/enterprise/applications
+drwxr-s---  2 root securityauditors 4096 Dec  2 21:32 /srv/enterprise/audit
+drwxrws---+ 2 root operations       4096 Dec  2 21:32 /srv/enterprise/operations
+drwxrwxrwt  2 root root             4096 Dec  2 21:29 /srv/enterprise/shared
+===== ACCESS CONTROL LISTS =====
+getfacl: Removing leading '/' from absolute path names
+# file: srv/enterprise
+# owner: root
+# group: root
+user::rwx
+group::r-x
+other::r-x
+
+# file: srv/enterprise/applications
+# owner: root
+# group: developers
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+
+# file: srv/enterprise/applications/release.txt
+# owner: root
+# group: developers
+user::rw-
+group::rw-
+other::---
+
+# file: srv/enterprise/operations
+# owner: root
+# group: operations
+# flags: -s-
+user::rwx
+group::rwx
+group:securityauditors:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:securityauditors:r-x
+default:mask::rwx
+default:other::---
+
+# file: srv/enterprise/operations/config.txt
+# owner: root
+# group: operations
+user::rw-
+group::rw-
+group:securityauditors:r--
+mask::rw-
+other::---
+
+# file: srv/enterprise/shared
+# owner: root
+# group: root
+# flags: --t
+user::rwx
+group::rwx
+other::rwx
+
+# file: srv/enterprise/audit
+# owner: root
+# group: securityauditors
+# flags: -s-
+user::rwx
+group::r-x
+other::---
+
+# file: srv/enterprise/audit/security-report.txt
+# owner: root
+# group: securityauditors
+user::rw-
+group::r--
+other::---
+
+===== AUTHORIZED OPERATIONS =====
+Internal operations configuration
+Approved operations update

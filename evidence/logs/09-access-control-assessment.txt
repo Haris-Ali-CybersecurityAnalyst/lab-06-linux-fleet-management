@@ -1,0 +1,24 @@
+LAB 06 - ENTERPRISE ACCESS CONTROL
+2026-12-02T21:36:39+00:00
+[PASS] AC-001 Operations read | ALLOW
+[FAIL] AC-002 Operations write | Expected: ALLOW | Actual: DENY
+[PASS] AC-003 Developer operations read | DENY
+[PASS] AC-004 Developer application read | ALLOW
+[FAIL] AC-005 Developer application write | Expected: ALLOW | Actual: DENY
+[PASS] AC-006 Auditor operations read | ALLOW
+[PASS] AC-007 Auditor operations write | DENY
+[PASS] AC-008 Auditor report read | ALLOW
+[PASS] AC-009 Auditor report write | DENY
+[PASS] AC-010 Contractor operations read | DENY
+[PASS] AC-011 Contractor application read | DENY
+[PASS] AC-012 Contractor audit read | DENY
+[PASS] AC-013 Operations application read | DENY
+[PASS] AC-014 Operations audit read | DENY
+[PASS] AC-015 Developer audit read | DENY
+[PASS] AC-016 Auditor application read | DENY
+================================
+Total tests: 16
+Passed: 14
+Failed: 2
+================================
+ACCESS CONTROL ASSESSMENT: FAILED

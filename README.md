@@ -5,10 +5,10 @@
 ![Status](https://img.shields.io/badge/status-completed-2ea44f)
 [![Checks](https://github.com/Haris-Ali-CybersecurityAnalyst/lab-06-linux-fleet-management/actions/workflows/checks.yml/badge.svg)](https://github.com/Haris-Ali-CybersecurityAnalyst/lab-06-linux-fleet-management/actions/workflows/checks.yml)
 
-Two Ubuntu servers managed as one fleet with Ansible: SSH and firewall hardening, a tested access model, a self-healing service, audit rules, and drift detection.
+Two Ubuntu 26.04 servers with SSH and firewall hardening, a tested access model, a service that restarts itself, audit rules, and Ansible drift detection.
 
 > [!NOTE]
-> **How to read this repository.** The results are the ones recorded in the original lab. The code is a clean reference version of the design, prepared for publication with example names and addresses. It is not an export of the original environment. Lab evidence is listed in [`evidence/`](evidence/) and is added only after it has been sanitised.
+> **How to read this repository.** [`original/`](original/) holds the playbook, configuration, scripts, incident reports and runbooks used in the lab. [`evidence/`](evidence/) holds what the lab recorded. Account names, IDs and addresses were removed or replaced before publication, and [`evidence/README.md`](evidence/README.md) says how. The rest of the code is a separate reference version, prepared for publication after the lab.
 
 ## Architecture
 
@@ -18,16 +18,28 @@ Two Ubuntu servers managed as one fleet with Ansible: SSH and firewall hardening
 
 ![Recorded results](assets/results.png)
 
-| Test | Result |
-|---|---:|
-| Access-control tests | 16/16 |
-| Servers managed by Ansible | 2/2 |
-| Changes on a repeated run | 0 |
-| Evidence logs kept | 24 |
+| Test | Result | Log |
+|---|---|---|
+| Access-control tests | 14/16 at first, then **16/16** | [first](evidence/logs/09-access-control-assessment.txt), [second](evidence/logs/11-access-control-validation-v2.txt) |
+| Ansible baseline on APP-01 | 4 changes, then **0** on the second run | [first](evidence/logs/16-baseline-deployment.txt), [second](evidence/logs/17-idempotency-test.txt) |
+| Drift | Found, repaired, then 0 changes | [found](evidence/logs/19-drift-detection.txt), [repaired](evidence/logs/20-automated-remediation.txt), [checked](evidence/logs/21-post-remediation-validation.txt) |
+| Service killed on purpose | Restarted 3 seconds later | [log](evidence/logs/13-final-service-verification.txt) |
+| SSH from an unapproved machine | Blocked | [log](evidence/logs/22-app01-firewall-validation.txt) |
+| Fixed address after a reboot | Kept | [log](evidence/logs/08-static-network-validation.txt) |
 
-The configuration survived a reboot, and SSH from an unapproved source was blocked. Ansible detected and repaired configuration drift.
+The playbook managed **one** server, APP-01. SECOPS was the control node, and it held the access model, the audit rules and the test service.
 
-## What the baseline does
+## Problems found and solved
+
+**Two access tests failed, and the permissions were right.** The first script asked `test -w` whether users could write. It said no for two users who could. The [second script](original/scripts/02-access-control-validation.sh) opens the file as that user, and all 16 tests passed with no permission changed. The exact fault in the first method was not proven. ([report](original/reports/01-access-control-incident.md))
+
+**Ansible could log in but not become root.** APP-01 used `sudo-rs`, and Ansible stopped while waiting for its password prompt. Pointing Ansible at the classic `sudo.ws` for that host fixed it, with the password still required. ([report](original/reports/02-ansible-privilege-incident.md))
+
+**Still open: the health check just after a restart.** In the [final check](evidence/logs/23-final-operational-verification.txt), the application refused a connection right after a manual restart. A start-up delay is likely, but it was not tested again.
+
+## What the reference baseline does
+
+The reference version applies these controls to every server from Ansible.
 
 | Role | Applies |
 |---|---|
@@ -39,6 +51,8 @@ The configuration survived a reboot, and SSH from an unapproved source was block
 
 ## Test access, not permissions
 
+The reference version keeps the lesson from the failed tests.
+
 Groups, setgid, ACL entries and the ACL mask all affect the result, so `ls -l` can mislead. [`scripts/access_test.py`](scripts/access_test.py) switches to each user and tries the operation.
 
 | User | Group | List | Read | Write | Create |
@@ -49,7 +63,7 @@ Groups, setgid, ACL entries and the ACL mask all affect the result, so `ls -l` c
 
 The probe file is created by *alice*, so the test also proves that new files inherit the group and the ACLs.
 
-## Use it
+## Use the reference version
 
 ```bash
 pip install -r requirements.txt
@@ -73,11 +87,12 @@ Ubuntu 25.10 and later use `sudo-rs` as the default `sudo`. Its password prompt 
 
 | Path | Purpose |
 |---|---|
-| [`ansible/`](ansible/) | Playbook, roles and example inventory |
+| [`original/`](original/) | **Playbook, systemd units, audit rules, scripts, reports and runbooks from the lab** |
+| [`evidence/`](evidence/) | All 24 logs |
+| [`ansible/`](ansible/) | Reference playbook, roles and example inventory |
 | [`scripts/check_drift.sh`](scripts/check_drift.sh) | Reports drift and changes nothing |
 | [`scripts/access_test.py`](scripts/access_test.py) | Real access tests for every user |
 | [`docs/runbook.md`](docs/runbook.md) | Drift, lockout, service and audit procedures |
-| [`evidence/`](evidence/) | Evidence register |
 
 ## Limits
 

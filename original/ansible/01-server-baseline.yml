@@ -1,0 +1,50 @@
+---
+- name: Enterprise application server baseline
+  hosts: application
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install administration packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - jq
+          - htop
+          - rsync
+          - acl
+          - sysstat
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create managed configuration directory
+      ansible.builtin.file:
+        path: /etc/lab06
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Deploy approved server configuration
+      ansible.builtin.copy:
+        dest: /etc/lab06/server.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          environment=production-lab
+          role=application-server
+          managed_by=secops
+          baseline_version=1.0
+          security_monitoring=enabled
+      tags:
+        - baseline_config
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /srv/lab06-app
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'

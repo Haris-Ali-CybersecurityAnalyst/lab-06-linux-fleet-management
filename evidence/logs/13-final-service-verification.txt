@@ -1,0 +1,37 @@
+LAB 06 - FINAL SERVICE VERIFICATION
+2026-12-02T21:57:37+00:00
+===== APPLICATION HEALTH =====
+{"status": "healthy", "service": "enterprise-app", "hostname": "secops"}
+===== AUTOMATIC RECOVERY =====
+MainPID=3018
+NRestarts=0
+Dec 02 21:46:40 secops systemd[1]: Started lab06-app.service - Lab06 Enterprise Application.
+Dec 02 21:48:21 secops systemd[1]: lab06-app.service: Main process exited, code=killed, status=9/KILL
+Dec 02 21:48:24 secops systemd[1]: lab06-app.service: Scheduled restart job, restart counter is at 1.
+Dec 02 21:48:24 secops systemd[1]: Started lab06-app.service - Lab06 Enterprise Application.
+Dec 02 21:50:05 secops systemd[1]: Started lab06-app.service - Lab06 Enterprise Application.
+===== RESTRICTED PRIVILEGES =====
+User ops01 may run the following commands on secops:
+    (root) NOPASSWD: /usr/bin/systemctl restart lab06-app.service
+===== AUTHORIZED COMMAND =====
+Exit code: 0
+===== UNAUTHORIZED COMMAND =====
+sudo: I'm sorry ops01. I'm afraid I can't do that
+Exit code: 1
+===== AUTOMATED HEALTH MONITORING =====
+Wed 2026-12-02 21:57:58 UTC      20s Wed 2026-12-02 21:57:28 UTC      9s ago lab06-healthcheck.timer        lab06-healthcheck.service
+Dec 02 21:55:55 secops healthcheck.sh[3683]: HEALTHCHECK: PASS
+Dec 02 21:55:55 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:55:55 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+Dec 02 21:56:26 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:56:26 secops healthcheck.sh[3689]: HEALTHCHECK: PASS
+Dec 02 21:56:26 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:56:26 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+Dec 02 21:56:57 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:56:57 secops healthcheck.sh[3694]: HEALTHCHECK: PASS
+Dec 02 21:56:57 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:56:57 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.
+Dec 02 21:57:28 secops systemd[1]: Starting lab06-healthcheck.service - Enterprise Application Health Check...
+Dec 02 21:57:28 secops healthcheck.sh[3699]: HEALTHCHECK: PASS
+Dec 02 21:57:28 secops systemd[1]: lab06-healthcheck.service: Deactivated successfully.
+Dec 02 21:57:28 secops systemd[1]: Finished lab06-healthcheck.service - Enterprise Application Health Check.

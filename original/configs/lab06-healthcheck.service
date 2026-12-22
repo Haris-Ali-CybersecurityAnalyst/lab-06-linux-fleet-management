@@ -1,0 +1,11 @@
+[Unit]
+Description=Enterprise Application Health Check
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ExecStart=/opt/lab06-app/healthcheck.sh

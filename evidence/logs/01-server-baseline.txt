@@ -1,0 +1,119 @@
+LAB 06 - INITIAL SERVER BASELINE
+2026-12-02T09:45:51+00:00
+===== SYSTEM IDENTITY =====
+  Static hostname: secops
+        Icon name: computer-vm
+          Chassis: vm 🖴
+Chassis Asset Tag: No Asset Tag
+       Machine ID: <machine-or-boot-id>
+          Boot ID: <machine-or-boot-id>
+     AF_VSOCK CID: <removed>
+   Virtualization: vmware
+ Operating System: Ubuntu 26.04.1 LTS
+           Kernel: Linux 7.0.0-43-generic
+     Architecture: x86-64
+  Hardware Vendor: VMware, Inc.
+   Hardware Model: VMware Virtual Platform
+ Hardware Version: None
+ Firmware Version: 6.00
+    Firmware Date: Thu 2020-11-12
+     Firmware Age: 6y 2w 5d
+secadmin
+uid=1000(secadmin) gid=1000(secadmin) groups=1000(secadmin),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),101(lxd)
+===== OPERATING SYSTEM =====
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+7.0.0-43-generic
+===== SYSTEM RESOURCES =====
+               total        used        free      shared  buff/cache   available
+Mem:           3.3Gi       559Mi       2.2Gi       1.5Mi       758Mi       2.7Gi
+Swap:          3.8Gi          0B       3.8Gi
+2
+ 09:45:52 up  1:46,  2 users,  load average: 0.08, 0.02, 0.01
+===== STORAGE =====
+NAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop0                       7:0    0  1.5M  1 loop /snap/hwctl/123
+loop1                       7:1    0 66.8M  1 loop /snap/core24/1643
+loop2                       7:2    0 50.1M  1 loop /snap/snapd/27710
+loop3                       7:3    0  1.5M  1 loop /snap/hwctl/146
+sda                         8:0    0   40G  0 disk 
+├─sda1                      8:1    0    1M  0 part 
+├─sda2                      8:2    0    2G  0 part /boot
+└─sda3                      8:3    0   38G  0 part 
+  └─ubuntu--vg-ubuntu--lv 252:0    0   19G  0 lvm  /
+sr0                        11:0    1 1024M  0 rom  
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              671M  1.6M  669M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   19G  7.2G   11G  41% /
+tmpfs                              1.7G     0  1.7G   0% /dev/shm
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs                              1.7G     0  1.7G   0% /tmp
+/dev/sda2                          2.0G  190M  1.6G  11% /boot
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none                               1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                              336M  8.0K  336M   1% /run/user/1000
+===== NETWORK =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.0.2.135/24 metric 100 fe80::1/64 
+default via 192.0.2.2 dev ens33 proto dhcp src 192.0.2.135 metric 100 
+192.0.2.0/24 dev ens33 proto kernel scope link src 192.0.2.135 metric 100 
+192.0.2.2 dev ens33 proto dhcp scope link src 192.0.2.135 metric 100 
+===== LISTENING PORTS =====
+Netid State  Recv-Q Send-Q        Local Address:Port Peer Address:PortProcess                                                 
+udp   UNCONN 0      0                127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=736,fd=18))              
+udp   UNCONN 0      0             127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=736,fd=16))              
+udp   UNCONN 0      0      192.0.2.135%ens33:68        0.0.0.0:*    users:(("systemd-network",pid=985,fd=36))              
+udp   UNCONN 0      0                 127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1208,fd=4))                      
+udp   UNCONN 0      0                     [::1]:323          [::]:*    users:(("chronyd",pid=1208,fd=5))                      
+tcp   LISTEN 0      4096             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=736,fd=19))              
+tcp   LISTEN 0      4096          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=736,fd=17))              
+tcp   LISTEN 0      4096                0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=2710,fd=3),("systemd",pid=1,fd=149))
+tcp   LISTEN 0      4096                   [::]:22           [::]:*    users:(("sshd",pid=2710,fd=4),("systemd",pid=1,fd=150))
+===== FAILED SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+===== RUNNING SERVICES =====
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+  chrony.service              loaded active running chrony, an NTP client/server
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  fwupd.service               loaded active running Firmware update daemon
+  getty@tty1.service          loaded active running Getty on tty1
+  ModemManager.service        loaded active running Modem Manager
+  multipathd.service          loaded active running Device-Mapper Multipath Device Controller
+  networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+  open-vm-tools.service       loaded active running Service for virtual machines hosted on VMware
+  polkit.service              loaded active running Authorization Manager
+  rsyslog.service             loaded active running System Logging Service
+  snapd.service               loaded active running Snap Daemon
+  ssh.service                 loaded active running OpenBSD Secure Shell server
+  systemd-hostnamed.service   loaded active running Hostname Service
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-networkd.service    loaded active running Network Management
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service             loaded active running Disk Manager
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  upower.service              loaded active running Daemon for power management
+  user@1000.service           loaded active running User Manager for UID 1000
+  vgauth.service              loaded active running Authentication service for virtual machines hosted on VMware
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+24 loaded units listed.

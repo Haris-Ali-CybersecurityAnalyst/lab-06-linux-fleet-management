@@ -1,0 +1,209 @@
+LAB 06 - ENTERPRISE SSH HARDENING
+2026-12-02T18:44:46+00:00
+===== CONFIGURATION =====
+# LAB 06 - Enterprise SSH Security Policy
+
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+KbdInteractiveAuthentication no
+AuthenticationMethods publickey
+
+MaxAuthTries 3
+LoginGraceTime 30
+PermitEmptyPasswords no
+X11Forwarding no
+AllowAgentForwarding no
+
+AllowUsers secadmin
+
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+LogLevel VERBOSE
+===== SYNTAX VALIDATION =====
+PASSED
+===== EFFECTIVE POLICY =====
+port 22
+addressfamily any
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+usepam yes
+pamservicename sshd
+logingracetime 30
+x11displayoffset 10
+maxauthtries 3
+maxsessions 10
+clientaliveinterval 300
+clientalivecountmax 2
+requiredrsasize 1024
+streamlocalbindmask 0177
+unusedconnectiontimeout none
+permitrootlogin no
+ignorerhosts yes
+ignoreuserknownhosts no
+hostbasedauthentication no
+hostbasedusesnamefrompacketonly no
+pubkeyauthentication yes
+kerberosauthentication no
+kerberosorlocalpasswd yes
+kerberosticketcleanup yes
+gssapiauthentication no
+gssapicleanupcredentials yes
+gssapistrictacceptorcheck yes
+gssapikeyexchange no
+gssapistorecredentialsonrekey no
+gssapikexalgorithms gss-group14-sha256-,gss-group16-sha512-,gss-nistp256-sha256-,gss-curve25519-sha256-
+passwordauthentication no
+kbdinteractiveauthentication no
+printmotd no
+printlastlog yes
+x11forwarding no
+x11uselocalhost yes
+permittty yes
+permituserrc yes
+strictmodes yes
+tcpkeepalive yes
+permitemptypasswords no
+compression yes
+gatewayports no
+usedns no
+allowtcpforwarding yes
+allowagentforwarding no
+disableforwarding no
+allowstreamlocalforwarding yes
+streamlocalbindunlink no
+fingerprinthash SHA256
+exposeauthinfo no
+refuseconnection no
+debianbanner yes
+pidfile /run/sshd.pid
+modulifile /etc/ssh/moduli
+xauthlocation /usr/bin/xauth
+ciphers chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+macs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+banner none
+forcecommand none
+chrootdirectory none
+trustedusercakeys none
+revokedkeys none
+securitykeyprovider internal
+authorizedprincipalsfile none
+versionaddendum none
+authorizedkeyscommand none
+authorizedkeyscommanduser none
+authorizedprincipalscommand none
+authorizedprincipalscommanduser none
+hostkeyagent none
+kexalgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+casignaturealgorithms ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+hostbasedacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+hostkeyalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+pubkeyacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+sshdsessionpath /usr/lib/openssh/sshd-session
+sshdauthpath /usr/lib/openssh/sshd-auth
+persourcepenaltyexemptlist none
+loglevel VERBOSE
+syslogfacility AUTH
+authorizedkeysfile .ssh/authorized_keys .ssh/authorized_keys2
+hostkey /etc/ssh/ssh_host_rsa_key
+hostkey /etc/ssh/ssh_host_ecdsa_key
+hostkey /etc/ssh/ssh_host_ed25519_key
+allowusers secadmin
+acceptenv LANG
+acceptenv LC_*
+acceptenv COLORTERM
+acceptenv NO_COLOR
+authenticationmethods publickey
+channeltimeout none
+subsystem sftp /usr/lib/openssh/sftp-server
+maxstartups 10:30:100
+persourcemaxstartups none
+persourcenetblocksize 32:128
+permittunnel no
+ipqos ef cs0
+rekeylimit 0 0
+permitopen any
+permitlisten any
+permituserenvironment no
+pubkeyauthoptions none
+persourcepenalties crash:90 authfail:5 noauth:1 grace-exceeded:10 refuseconnection:10 max:600 min:15 max-sources4:65536 max-sources6:65536 overflow:permissive overflow6:permissive
+===== AUTHENTICATION LOGS =====
+Dec 02 09:10:33 secops sshd-session[2733]: Accepted password for secadmin from 192.0.2.1 port 59899 ssh2
+Dec 02 09:10:33 secops sshd-session[2733]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 10:05:23 secops systemd[1]: Stopping ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:05:23 secops sshd[2710]: Received signal 15; terminating.
+Dec 02 10:05:23 secops systemd[1]: ssh.service: Deactivated successfully.
+Dec 02 10:05:23 secops systemd[1]: Stopped ssh.service - OpenBSD Secure Shell server.
+Dec 02 10:05:23 secops systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:05:23 secops sshd[32602]: Server listening on 0.0.0.0 port 22.
+Dec 02 10:05:23 secops systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Dec 02 10:05:23 secops sshd[32602]: Server listening on :: port 22.
+Dec 02 10:06:04 secops systemd[1]: Stopping ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:06:04 secops sshd[32602]: Received signal 15; terminating.
+Dec 02 10:06:04 secops systemd[1]: ssh.service: Deactivated successfully.
+Dec 02 10:06:04 secops systemd[1]: Stopped ssh.service - OpenBSD Secure Shell server.
+-- Boot <machine-or-boot-id> --
+Dec 02 10:06:33 secops systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:06:34 secops sshd[1244]: Server listening on 0.0.0.0 port 22.
+Dec 02 10:06:34 secops sshd[1244]: Server listening on :: port 22.
+Dec 02 10:06:34 secops systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Dec 02 10:06:58 secops sshd-session[1681]: Accepted password for secadmin from 192.0.2.1 port 58541 ssh2
+Dec 02 10:06:58 secops sshd-session[1681]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 14:40:58 secops sshd-session[2623]: Accepted password for secadmin from 192.0.2.1 port 51682 ssh2
+Dec 02 14:40:58 secops sshd-session[2623]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 14:40:59 secops sshd-session[2623]: pam_unix(sshd:session): session closed for user secadmin
+Dec 02 14:43:23 secops sshd[1244]: Timeout before authentication for connection from 192.0.2.1 to 192.0.2.135, pid = 2733
+Dec 02 14:45:04 secops sshd-session[2735]: Accepted publickey for secadmin from 192.0.2.1 port 53467 ssh2: ED25519 SHA256:<fingerprint>
+Dec 02 14:45:04 secops sshd-session[2735]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 18:37:12 secops systemd[1]: Reloading ssh.service - OpenBSD Secure Shell server...
+Dec 02 18:37:12 secops systemd[1]: Reloaded ssh.service - OpenBSD Secure Shell server.
+Dec 02 18:37:12 secops sshd[1244]: Received SIGHUP; restarting.
+Dec 02 18:37:12 secops sshd[1244]: Server listening on 0.0.0.0 port 22.
+Dec 02 18:37:12 secops sshd[1244]: Server listening on :: port 22.
+Dec 02 18:37:30 secops sshd-session[3189]: Connection from 192.0.2.135 port 44154 on 192.0.2.135 port 22 rdomain ""
+Dec 02 18:37:50 secops sshd-session[3189]: Connection closed by 192.0.2.135 port 44154 [preauth]
+Dec 02 18:37:50 secops sshd[1244]: srclimit_penalise: ipv4: new 192.0.2.135/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Dec 02 18:38:22 secops sshd-session[3196]: Connection from 192.0.2.135 port 35384 on 192.0.2.135 port 22 rdomain ""
+Dec 02 18:38:37 secops sshd-session[3196]: Connection closed by authenticating user secadmin 192.0.2.135 port 35384 [preauth]
+Dec 02 18:38:37 secops sshd[1244]: srclimit_penalise: ipv4: new 192.0.2.135/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Dec 02 18:41:42 secops sshd-session[3207]: Connection from 192.0.2.1 port 60567 on 192.0.2.135 port 22 rdomain ""
+Dec 02 18:41:42 secops sshd-session[3207]: Accepted key ED25519 SHA256:<fingerprint> found at /home/secadmin/.ssh/authorized_keys:1
+Dec 02 18:41:42 secops sshd-session[3207]: Postponed publickey for secadmin from 192.0.2.1 port 60567 ssh2 [preauth]
+Dec 02 18:42:07 secops sshd-session[3207]: Accepted key ED25519 SHA256:<fingerprint> found at /home/secadmin/.ssh/authorized_keys:1
+Dec 02 18:42:07 secops sshd-session[3207]: Accepted publickey for secadmin from 192.0.2.1 port 60567 ssh2: ED25519 SHA256:<fingerprint>
+Dec 02 18:42:07 secops sshd-session[3207]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 18:43:37 secops sshd-session[3351]: Connection from 192.0.2.1 port 64600 on 192.0.2.135 port 22 rdomain ""
+Dec 02 18:43:37 secops sshd-session[3351]: Connection reset by authenticating user secadmin 192.0.2.1 port 64600 [preauth]
+Dec 02 18:43:37 secops sshd[1244]: srclimit_penalise: ipv4: new 192.0.2.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Dec 02 18:43:49 secops sshd-session[3353]: Connection from 192.0.2.1 port 53178 on 192.0.2.135 port 22 rdomain ""
+Dec 02 18:43:49 secops sshd-session[3353]: User root from 192.0.2.1 not allowed because not listed in AllowUsers
+Dec 02 18:43:49 secops sshd-session[3353]: Connection reset by invalid user root 192.0.2.1 port 53178 [preauth]
+Dec 02 18:43:49 secops sshd[1244]: srclimit_penalise: ipv4: new 192.0.2.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+===== SSH SERVICE =====
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-02 10:06:34 UTC; 8h ago
+ Invocation: <machine-or-boot-id>
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+    Process: 3174 ExecReload=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
+    Process: 3177 ExecReload=/bin/kill -HUP $MAINPID (code=exited, status=0/SUCCESS)
+   Main PID: 1244 (sshd)
+      Tasks: 1 (limit: 1439)
+     Memory: 9.5M (peak: 24.9M)
+        CPU: 915ms
+     CGroup: /system.slice/ssh.service
+             └─1244 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Dec 02 18:42:07 secops sshd-session[3207]: Accepted key ED25519 SHA256:<fingerprint> found at /home/secadmin/.ssh/authorized_keys:1
+Dec 02 18:42:07 secops sshd-session[3207]: Accepted publickey for secadmin from 192.0.2.1 port 60567 ssh2: ED25519 SHA256:<fingerprint>
+Dec 02 18:42:07 secops sshd-session[3207]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 18:43:37 secops sshd-session[3351]: Connection from 192.0.2.1 port 64600 on 192.0.2.135 port 22 rdomain ""
+Dec 02 18:43:37 secops sshd-session[3351]: Connection reset by authenticating user secadmin 192.0.2.1 port 64600 [preauth]
+Dec 02 18:43:37 secops sshd[1244]: srclimit_penalise: ipv4: new 192.0.2.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+Dec 02 18:43:49 secops sshd-session[3353]: Connection from 192.0.2.1 port 53178 on 192.0.2.135 port 22 rdomain ""
+Dec 02 18:43:49 secops sshd-session[3353]: User root from 192.0.2.1 not allowed because not listed in AllowUsers
+Dec 02 18:43:49 secops sshd-session[3353]: Connection reset by invalid user root 192.0.2.1 port 53178 [preauth]
+Dec 02 18:43:49 secops sshd[1244]: srclimit_penalise: ipv4: new 192.0.2.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication

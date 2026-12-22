@@ -1,0 +1,82 @@
+LAB 06 - STATIC NETWORK VALIDATION
+2026-12-02T21:25:52+00:00
+secops
+ 21:25:52 up 37 min,  2 users,  load average: 0.00, 0.00, 0.00
+===== NETWORK CONFIGURATION =====
+network:
+  version: 2
+  ethernets:
+    ens33:
+      match:
+        macaddress: "02:00:00:00:00:01"
+      addresses:
+      - "192.0.2.10/24"
+      nameservers:
+        addresses:
+        - 192.0.2.2
+      dhcp4: false
+      dhcp6: true
+      set-name: "ens33"
+      routes:
+      - to: "default"
+        via: "192.0.2.2"
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.0.2.10/24 fe80::1/64 
+default via 192.0.2.2 dev ens33 proto static 
+192.0.2.0/24 dev ens33 proto kernel scope link src 192.0.2.10 
+===== DNS =====
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.0.2.2
+       DNS Servers: 192.0.2.2
+     Default Route: yes
+185.125.190.21  STREAM ubuntu.com
+185.125.190.21  DGRAM  
+185.125.190.21  RAW    
+185.125.190.29  STREAM 
+185.125.190.29  DGRAM  
+185.125.190.29  RAW    
+185.125.190.20  STREAM 
+185.125.190.20  DGRAM  
+185.125.190.20  RAW    
+===== EXTERNAL CONNECTIVITY =====
+server: nginx/1.14.0 (Ubuntu)
+date: Wed, 02 Dec 2026 21:25:53 GMT
+content-type: text/html; charset=utf-8
+content-length: 196368
+  0 191.7k   0      0   0      0      0      0           00:01              0
+le.td www.google.tg www.google.co.th www.google.com.tj www.google.tl www.google.tm www.google.tn www.google.to www.google.com.tr www.google.tt www.google.com.tw www.google.co.tz www.google.com.ua www.google.co.ug www.google.co.uk www.google.com.uy www.google.co.uz www.google.com.vc www.google.co.ve www.google.co.vi www.google.com.vn www.google.vu www.google.ws www.google.rs www.google.co.za www.google.co.zm www.google.co.zw www.google.cat fonts.google.com api.text.com raw.githubusercontent.com *.analytics.google.com ad.doubleclick.net www.googleadservices.com www.facebook.com *.livechatinc.com *.text.com *.youtube.com *.google.com cdn.jsdelivr.net bat.bing.com bat.bing.net *.clarity.ms tracking-api.g2.com; frame-src 'self' *.doubleclick.net www.youtube.com/ asciinema.org player.vimeo.com js.stripe.com www.googletagmanager.com www.google.com www.brighttalk.com cdn.livechatinc.com secure.livechatinc.com cdn.livechat-static.com app3.trueability.com app.trueability.com pay.stripe.com www.facebook.com; style-src cdn.jsdelivr.net 'self' *.livechatinc.com *.youtube.com *.google.com 'unsafe-inline'; media-src 'self' res.cloudinary.com cdn.livechatinc.com secure.livechatinc.com cdn.livechat-static.com images.zenhubusercontent.com assets.ubuntu.com *.livechatinc.com *.youtube.com *.google.com *.livechat-static.com ubuntu.com; child-src api.livechatinc.com cdn.livechatinc.com secure.livechatinc.com youtube.com google.com fonts.google.com 'self' *.livechatinc.com *.youtube.com *.google.com blob:; object-src 'self' *.livechatinc.com *.youtube.com *.google.com; frame-ancestors https://edge-billing.stripe.com https://edge-connect.stripe.com https://edge-dashboard-admin.stripe.com https://edge-dashboard.stripe.com https://edge-docs.stripe.com https://edge-marketplace.stripe.com https://edge-support.stripe.com https://billing.stripe.com https://connect.stripe.com https://dashboard-admin.stripe.com https://dashboard.stripe.com https://docs.stripe.com https://edge-support-conversations.stripe.com https://edge.stripe.com https://marketplace.stripe.com https://stripe.com https://support-admin.corp.stripe.com https://support-conversations.stripe.com https://support.stripe.com; report-uri /csp-report;
+referrer-policy: strict-origin-when-cross-origin
+cross-origin-embedder-policy: unsafe-none
+cross-origin-opener-policy: same-origin-allow-popups
+cross-origin-resource-policy: cross-origin
+x-permitted-cross-domain-policies: none
+vary: Accept-Encoding
+x-clacks-overhead: GNU Terry Pratchett
+permissions-policy: interest-cohort=()
+cache-control: max-age=60, stale-while-revalidate=86400, stale-if-error=300
+x-content-type-options: NOSNIFF
+strict-transport-security: max-age=15724800
+link: <https://assets.ubuntu.com>; rel=preconnect; crossorigin, <https://assets.ubuntu.com>; rel=preconnect, <https://res.cloudinary.com>; rel=preconnect
+x-cache-status: HIT from content-cache-il3/0
+accept-ranges: bytes
+
+===== SSH CONNECTION =====
+192.0.2.1 57965 192.0.2.10 22
+===== FIREWALL =====
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.0.2.1               # Authorized Windows Administrator
+
+===== BLOCKED CONNECTIONS =====
+Dec 02 20:51:43 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.10 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=17869 DF PROTO=TCP SPT=35768 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 20:51:45 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.10 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=17870 DF PROTO=TCP SPT=35768 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 20:51:46 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.10 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=17871 DF PROTO=TCP SPT=35768 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 20:51:47 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.10 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=17872 DF PROTO=TCP SPT=35768 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 20:51:48 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.10 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=17873 DF PROTO=TCP SPT=35768 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 

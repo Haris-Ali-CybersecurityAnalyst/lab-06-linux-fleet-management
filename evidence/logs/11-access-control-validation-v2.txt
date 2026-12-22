@@ -1,0 +1,24 @@
+LAB 06 - ACCESS CONTROL VALIDATION V2
+2026-12-02T21:43:16+00:00
+[PASS] AC-001 Operations read | ALLOW
+[PASS] AC-002 Operations write | ALLOW
+[PASS] AC-003 Developer operations read | DENY
+[PASS] AC-004 Developer application read | ALLOW
+[PASS] AC-005 Developer application write | ALLOW
+[PASS] AC-006 Auditor operations read | ALLOW
+[PASS] AC-007 Auditor operations write | DENY
+[PASS] AC-008 Auditor report read | ALLOW
+[PASS] AC-009 Auditor report write | DENY
+[PASS] AC-010 Contractor operations read | DENY
+[PASS] AC-011 Contractor application read | DENY
+[PASS] AC-012 Contractor audit read | DENY
+[PASS] AC-013 Operations application read | DENY
+[PASS] AC-014 Operations audit read | DENY
+[PASS] AC-015 Developer audit read | DENY
+[PASS] AC-016 Auditor application read | DENY
+================================
+Total tests: 16
+Passed: 16
+Failed: 0
+================================
+ACCESS CONTROL VALIDATION: PASSED

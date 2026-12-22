@@ -1,0 +1,4 @@
+-w /srv/enterprise/operations/config.txt -p wa -k lab06_access
+-w /etc/sudoers.d/ -p wa -k lab06_privileges
+-w /etc/ssh/sshd_config.d/ -p wa -k lab06_ssh
+-w /etc/systemd/system/lab06-app.service -p wa -k lab06_service

@@ -1,0 +1,29 @@
+[Unit]
+Description=Lab06 Enterprise Application
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=exec
+DynamicUser=yes
+WorkingDirectory=/opt/lab06-app
+ExecStart=/usr/bin/python3 -u /opt/lab06-app/app.py
+
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+
+MemoryMax=128M
+CPUQuota=25%
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

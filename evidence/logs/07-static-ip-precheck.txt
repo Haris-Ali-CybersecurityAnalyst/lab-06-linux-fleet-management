@@ -1,0 +1,34 @@
+LAB 06 - STATIC IP PRE-CHANGE ASSESSMENT
+2026-12-02T20:30:14+00:00
+===== NETPLAN CONFIGURATION =====
+network:
+  version: 2
+  ethernets:
+    ens33:
+      match:
+        macaddress: "02:00:00:00:00:01"
+      dhcp4: true
+      dhcp6: true
+      set-name: "ens33"
+===== DNS CONFIGURATION =====
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.0.2.2
+       DNS Servers: 192.0.2.2
+     Default Route: yes
+===== ROUTING TABLE =====
+default via 192.0.2.2 dev ens33 proto dhcp src 192.0.2.135 metric 100 
+192.0.2.0/24 dev ens33 proto kernel scope link src 192.0.2.135 metric 100 
+192.0.2.2 dev ens33 proto dhcp scope link src 192.0.2.135 metric 100 
+===== DUPLICATE ADDRESS DETECTION =====
+ARPING 192.0.2.10 from 0.0.0.0 ens33
+Sent 3 probes (3 broadcast(s))
+Received 0 response(s)
+ARP test exit status: 0
+===== BACKUPS =====
+total 20K
+drwxr-xr-x 2 root root 4.0K Nov  7 12:23 netplan-before-static-20261202-202637
+drwxr-xr-x 2 root root 4.0K Nov  7 12:23 netplan.original
+drwxr-xr-x 3 root root 4.0K Dec  2 18:53 sshd_config.d.original
+-rw-r--r-- 1 root root 4.3K Oct  8 16:36 sshd_config.original

@@ -1,0 +1,37 @@
+LAB 06 - SSH PUBLIC KEY AUTHENTICATION
+2026-12-02T14:46:48+00:00
+192.0.2.1 53467 192.0.2.135 22
+drwx------ 2 secadmin secadmin 4096 Nov  7 13:01 /home/secadmin/.ssh
+-rw------- 1 secadmin secadmin 100 Dec  2 14:40 /home/secadmin/.ssh/authorized_keys
+256 SHA256:<fingerprint> lab06-remote-admin (ED25519)
+Dec 02 09:08:41 secops systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Dec 02 09:08:41 secops sshd[2710]: Server listening on 0.0.0.0 port 22.
+Dec 02 09:08:41 secops sshd[2710]: Server listening on :: port 22.
+Dec 02 09:08:41 secops systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Dec 02 09:10:33 secops sshd-session[2733]: Accepted password for secadmin from 192.0.2.1 port 59899 ssh2
+Dec 02 09:10:33 secops sshd-session[2733]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 10:05:23 secops systemd[1]: Stopping ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:05:23 secops sshd[2710]: Received signal 15; terminating.
+Dec 02 10:05:23 secops systemd[1]: ssh.service: Deactivated successfully.
+Dec 02 10:05:23 secops systemd[1]: Stopped ssh.service - OpenBSD Secure Shell server.
+Dec 02 10:05:23 secops systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:05:23 secops sshd[32602]: Server listening on 0.0.0.0 port 22.
+Dec 02 10:05:23 secops systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Dec 02 10:05:23 secops sshd[32602]: Server listening on :: port 22.
+Dec 02 10:06:04 secops systemd[1]: Stopping ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:06:04 secops sshd[32602]: Received signal 15; terminating.
+Dec 02 10:06:04 secops systemd[1]: ssh.service: Deactivated successfully.
+Dec 02 10:06:04 secops systemd[1]: Stopped ssh.service - OpenBSD Secure Shell server.
+-- Boot <machine-or-boot-id> --
+Dec 02 10:06:33 secops systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Dec 02 10:06:34 secops sshd[1244]: Server listening on 0.0.0.0 port 22.
+Dec 02 10:06:34 secops sshd[1244]: Server listening on :: port 22.
+Dec 02 10:06:34 secops systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Dec 02 10:06:58 secops sshd-session[1681]: Accepted password for secadmin from 192.0.2.1 port 58541 ssh2
+Dec 02 10:06:58 secops sshd-session[1681]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 14:40:58 secops sshd-session[2623]: Accepted password for secadmin from 192.0.2.1 port 51682 ssh2
+Dec 02 14:40:58 secops sshd-session[2623]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)
+Dec 02 14:40:59 secops sshd-session[2623]: pam_unix(sshd:session): session closed for user secadmin
+Dec 02 14:43:23 secops sshd[1244]: Timeout before authentication for connection from 192.0.2.1 to 192.0.2.135, pid = 2733
+Dec 02 14:45:04 secops sshd-session[2735]: Accepted publickey for secadmin from 192.0.2.1 port 53467 ssh2: ED25519 SHA256:<fingerprint>
+Dec 02 14:45:04 secops sshd-session[2735]: pam_unix(sshd:session): session opened for user secadmin(uid=1000) by secadmin(uid=0)

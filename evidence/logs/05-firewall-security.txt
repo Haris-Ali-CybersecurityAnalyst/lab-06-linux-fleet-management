@@ -1,0 +1,52 @@
+LAB 06 - FIREWALL SECURITY ASSESSMENT
+2026-12-02T19:31:21+00:00
+===== FIREWALL STATUS =====
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.0.2.1               # Authorized Windows Administrator
+
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.0.2.1               # Authorized Windows Administrator
+
+===== SSH SECURITY POLICY =====
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+allowusers secadmin
+authenticationmethods publickey
+===== REMOTE CONNECTION =====
+192.0.2.1 53467 192.0.2.135 22
+===== LISTENING PORTS =====
+Netid State  Recv-Q Send-Q        Local Address:Port Peer Address:PortProcess                                                 
+udp   UNCONN 0      0                127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=740,fd=18))              
+udp   UNCONN 0      0             127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=740,fd=16))              
+udp   UNCONN 0      0      192.0.2.135%ens33:68        0.0.0.0:*    users:(("systemd-network",pid=994,fd=36))              
+udp   UNCONN 0      0                 127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1217,fd=4))                      
+udp   UNCONN 0      0                     [::1]:323          [::]:*    users:(("chronyd",pid=1217,fd=5))                      
+tcp   LISTEN 0      4096             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=740,fd=19))              
+tcp   LISTEN 0      4096                0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1244,fd=3),("systemd",pid=1,fd=140))
+tcp   LISTEN 0      4096          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=740,fd=17))              
+tcp   LISTEN 0      4096                   [::]:22           [::]:*    users:(("sshd",pid=1244,fd=4),("systemd",pid=1,fd=141))
+===== NETWORK CONFIGURATION =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.0.2.135/24 metric 100 fe80::1/64 
+default via 192.0.2.2 dev ens33 proto dhcp src 192.0.2.135 metric 100 
+192.0.2.0/24 dev ens33 proto kernel scope link src 192.0.2.135 metric 100 
+192.0.2.2 dev ens33 proto dhcp scope link src 192.0.2.135 metric 100 
+===== FIREWALL BLOCK EVENTS =====
+Dec 02 19:29:47 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.135 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=40133 DF PROTO=TCP SPT=48880 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 19:29:48 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.135 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=40134 DF PROTO=TCP SPT=48880 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 19:29:49 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.135 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=40135 DF PROTO=TCP SPT=48880 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 19:29:50 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.135 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=40136 DF PROTO=TCP SPT=48880 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 02 19:29:51 secops kernel: [UFW BLOCK] IN=ens33 OUT= MAC=<removed> SRC=192.0.2.137 DST=192.0.2.135 LEN=60 TOS=0x18 PREC=0xA0 TTL=64 ID=40137 DF PROTO=TCP SPT=48880 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+===== SSH SERVICE HEALTH =====
+active

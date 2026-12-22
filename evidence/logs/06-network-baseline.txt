@@ -1,0 +1,82 @@
+LAB 06 - NETWORK BASELINE
+2026-12-02T19:37:31+00:00
+===== INTERFACES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.0.2.135/24 metric 100 fe80::1/64 
+===== ROUTING TABLE =====
+default via 192.0.2.2 dev ens33 proto dhcp src 192.0.2.135 metric 100 
+192.0.2.0/24 dev ens33 proto kernel scope link src 192.0.2.135 metric 100 
+192.0.2.2 dev ens33 proto dhcp scope link src 192.0.2.135 metric 100 
+===== DNS =====
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.0.2.2
+       DNS Servers: 192.0.2.2
+     Default Route: yes
+===== NETPLAN =====
+network:
+  version: 2
+  ethernets:
+    ens33:
+      match:
+        macaddress: "02:00:00:00:00:01"
+      dhcp4: true
+      dhcp6: true
+      set-name: "ens33"
+===== NETWORK SERVICE =====
+● 2: ens33
+                   Link File: /run/systemd/network/10-netplan-ens33.link
+                Network File: /run/systemd/network/10-netplan-ens33.network
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: pci-0000:02:01.0
+                      Driver: e1000
+                      Vendor: Intel Corporation
+                       Model: 82545EM Gigabit Ethernet Controller (Copper) (PRO/1000 MT Single Port Adapter)
+           Alternative Names: enp2s1
+                              enx020000000001
+            Hardware Address: 02:00:00:00:00:01 (VMware, Inc.)
+                         MTU: 1500 (min: 46, max: 16110)
+                       QDisc: pfifo_fast
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: yes
+                       Speed: 1Gbps
+                      Duplex: full
+                        Port: tp
+                     Address: 192.0.2.135 (DHCPv4 via 192.0.2.254)
+                              fe80::1
+                     Gateway: 192.0.2.2
+                         DNS: 192.0.2.2
+           Activation Policy: up
+         Required For Online: yes
+            DHCPv4 Client ID: <removed>
+          DHCPv6 Client DUID: <removed>
+
+Dec 02 10:06:26 secops systemd-networkd[309]: ens33: Configuring with /run/systemd/network/zzzz-dracut-default.network.
+Dec 02 10:06:26 secops systemd-networkd[309]: ens33: Link UP
+Dec 02 10:06:26 secops systemd-networkd[309]: ens33: Gained carrier
+Dec 02 10:06:27 secops systemd-networkd[309]: ens33: DHCPv4 address 192.0.2.134/24, gateway 192.0.2.2 acquired from 192.0.2.254
+Dec 02 10:06:32 secops systemd-networkd[994]: ens33: Link UP
+Dec 02 10:06:32 secops systemd-networkd[994]: ens33: Gained carrier
+Dec 02 10:06:32 secops systemd-networkd[994]: ens33: Gained IPv6LL
+Dec 02 10:06:32 secops systemd-networkd[994]: ens33: Configuring with /run/systemd/network/10-netplan-ens33.network.
+Dec 02 10:06:34 secops systemd-networkd[994]: ens33: DHCPv4 address 192.0.2.135/24, gateway 192.0.2.2 acquired from 192.0.2.254
+===== CONNECTIVITY =====
+PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=128 time=1.22 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=128 time=0.182 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=128 time=0.223 ms
+
+--- 192.0.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2024ms
+rtt min/avg/max/mdev = 0.182/0.540/1.215/0.477 ms
+2620:2d:4000:1::27 ubuntu.com
+2620:2d:4000:1::26 ubuntu.com
+2620:2d:4000:1::28 ubuntu.com

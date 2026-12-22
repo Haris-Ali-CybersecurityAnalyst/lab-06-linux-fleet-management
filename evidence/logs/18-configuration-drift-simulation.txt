@@ -1,0 +1,5 @@
+app-01 | CHANGED => {
+    "backup": "",
+    "changed": true,
+    "msg": "line replaced"
+}
