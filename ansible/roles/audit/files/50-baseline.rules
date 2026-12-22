@@ -1,0 +1,5 @@
+# Four watches. The login UID in each record names the person behind sudo.
+-a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wa -F key=identity
+-a always,exit -F arch=b64 -F path=/etc/shadow -F perm=wa -F key=identity
+-a always,exit -F arch=b64 -F dir=/etc/sudoers.d -F perm=wa -F key=privilege
+-a always,exit -F arch=b64 -F dir=/etc/ssh -F perm=wa -F key=remote-access

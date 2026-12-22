@@ -1,0 +1,12 @@
+---
+# Apply:        ansible-playbook site.yml
+# Find drift:   ansible-playbook site.yml --check --diff
+# One area:     ansible-playbook site.yml --tags firewall
+- name: Apply the fleet security baseline
+  hosts: fleet
+  roles:
+    - { role: ssh, tags: [ssh] }
+    - { role: firewall, tags: [firewall] }
+    - { role: access, tags: [access] }
+    - { role: audit, tags: [audit] }
+    - { role: service, tags: [service] }

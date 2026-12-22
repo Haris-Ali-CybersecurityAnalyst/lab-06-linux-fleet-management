@@ -1,0 +1,18 @@
+---
+ansible_user: opsadmin
+admin_cidr: 192.0.2.0/24
+service_port: 8000
+
+project_dir: /srv/project
+project_group: engineers
+auditor_group: auditors
+
+lab_users:
+  - name: alice
+    groups: [engineers]
+  - name: bob
+    groups: [engineers]
+  - name: carol
+    groups: [auditors]
+  - name: dave
+    groups: []

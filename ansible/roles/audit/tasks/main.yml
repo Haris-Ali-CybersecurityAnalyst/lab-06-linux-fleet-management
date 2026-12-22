@@ -1,0 +1,22 @@
+---
+- name: Install auditd
+  ansible.builtin.apt:
+    name: auditd
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install the audit rules
+  ansible.builtin.copy:
+    src: 50-baseline.rules
+    dest: /etc/audit/rules.d/50-baseline.rules
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Load audit rules
+
+- name: Start auditd
+  ansible.builtin.systemd_service:
+    name: auditd
+    state: started
+    enabled: true

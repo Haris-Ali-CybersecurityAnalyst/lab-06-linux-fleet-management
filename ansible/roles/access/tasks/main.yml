@@ -1,0 +1,58 @@
+---
+- name: Install ACL tools
+  ansible.builtin.apt:
+    name: acl
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create groups
+  ansible.builtin.group:
+    name: "{{ item }}"
+  loop:
+    - "{{ project_group }}"
+    - "{{ auditor_group }}"
+
+- name: Create users with a locked password
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    groups: "{{ item.groups }}"
+    append: false
+    shell: /bin/bash
+    password: "!"
+    update_password: on_create
+  loop: "{{ lab_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Create the shared directory with setgid
+  ansible.builtin.file:
+    path: "{{ project_dir }}"
+    state: directory
+    owner: root
+    group: "{{ project_group }}"
+    mode: "2770"
+
+- name: Set access and default ACLs
+  ansible.posix.acl:
+    path: "{{ project_dir }}"
+    etype: group
+    entity: "{{ item.group }}"
+    permissions: "{{ item.permissions }}"
+    default: "{{ item.default }}"
+    state: present
+  loop:
+    - { group: "{{ auditor_group }}", permissions: rx, default: false }
+    - { group: "{{ auditor_group }}", permissions: rx, default: true }
+    - { group: "{{ project_group }}", permissions: rwx, default: true }
+  loop_control:
+    label: "{{ item.group }} default={{ item.default }}"
+
+- name: Allow engineers to manage one service and nothing else
+  ansible.builtin.template:
+    src: sudoers.j2
+    dest: /etc/sudoers.d/50-engineers
+    owner: root
+    group: root
+    mode: "0440"
+    validate: visudo -cf %s

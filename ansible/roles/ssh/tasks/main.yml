@@ -1,0 +1,22 @@
+---
+- name: Install the SSH hardening policy
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/10-baseline.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Managed by Ansible
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PubkeyAuthentication yes
+      AllowUsers {{ ansible_user }}
+      MaxAuthTries 3
+      X11Forwarding no
+      LogLevel VERBOSE
+  notify: Reload SSH
+
+- name: Reject an invalid SSH configuration before any reload
+  ansible.builtin.command: sshd -t
+  changed_when: false

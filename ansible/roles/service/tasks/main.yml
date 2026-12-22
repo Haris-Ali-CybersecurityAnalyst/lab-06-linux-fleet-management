@@ -1,0 +1,52 @@
+---
+- name: Install curl for the health check
+  ansible.builtin.apt:
+    name: curl
+    state: present
+
+- name: Create the application directory
+  ansible.builtin.file:
+    path: /opt/fleet-status
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install the application
+  ansible.builtin.copy:
+    src: fleet_status.py
+    dest: /opt/fleet-status/fleet_status.py
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart fleet-status
+
+- name: Install the service units
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - fleet-status.service
+    - fleet-health.service
+  notify: Restart fleet-status
+
+- name: Install the health check timer
+  ansible.builtin.copy:
+    src: fleet-health.timer
+    dest: /etc/systemd/system/fleet-health.timer
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Start the service and the timer
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+    daemon_reload: true
+  loop:
+    - fleet-status.service
+    - fleet-health.timer

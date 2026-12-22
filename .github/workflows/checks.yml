@@ -1,0 +1,29 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - run: pip install ansible ansible-lint ruff
+      - run: ruff check .
+      - run: shellcheck scripts/*.sh
+      - run: ansible-lint ansible
+      - name: Apply the access role and test every user
+        run: |
+          sudo "$(command -v ansible-playbook)" -i localhost, -c local tests/access.yml
+          sudo python3 scripts/access_test.py

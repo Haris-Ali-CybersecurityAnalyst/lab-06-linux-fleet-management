@@ -1,0 +1,6 @@
+[Unit]
+Description=Check the fleet status service and restart it if it does not answer
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '/usr/bin/curl -fsS --max-time 3 -o /dev/null http://127.0.0.1:{{ service_port }}/health || { echo "health check failed, restarting"; /usr/bin/systemctl restart fleet-status.service; }'

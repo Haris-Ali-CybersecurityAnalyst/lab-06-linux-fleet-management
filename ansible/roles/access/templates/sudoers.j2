@@ -1,0 +1,4 @@
+# Managed by Ansible. Exact commands only: no wildcards and no pager escape.
+Cmnd_Alias FLEET_SERVICE = /usr/bin/systemctl restart fleet-status.service, \
+                           /usr/bin/systemctl --no-pager status fleet-status.service
+%{{ project_group }} ALL=(root) FLEET_SERVICE

@@ -1,0 +1,14 @@
+---
+# Apply only the access role to the current machine. Used by CI on a throwaway runner.
+- name: Test the access role
+  hosts: localhost
+  gather_facts: true
+  become: false
+  vars_files:
+    - ../ansible/group_vars/all.yml
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+  tasks:
+    - name: Apply the access role
+      ansible.builtin.import_role:
+        name: ../ansible/roles/access

@@ -1,0 +1,18 @@
+---
+# The SSH allow rule comes before the default deny, so the session survives.
+- name: Allow management traffic from the admin network only
+  community.general.ufw:
+    rule: allow
+    proto: tcp
+    port: "{{ item }}"
+    from_ip: "{{ admin_cidr }}"
+  loop:
+    - "22"
+    - "{{ service_port | string }}"
+
+- name: Deny all other inbound traffic
+  community.general.ufw:
+    state: enabled
+    direction: incoming
+    default: deny
+    logging: "on"
